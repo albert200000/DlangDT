@@ -1,4 +1,4 @@
-package test.java.io.github.albert200000.dlangdt.common.tooling;
+package test.java.io.github.albert200000.dlangdt.tooling;
 
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;

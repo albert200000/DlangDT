@@ -11,27 +11,4 @@
 
     <artifactId>io.github.albert200000.dlangdt.common</artifactId>
     <packaging>eclipse-plugin</packaging>
-
-    <build>
-        <testSourceDirectory>${project.basedir}/src-test</testSourceDirectory>
-        <plugins>
-            <plugin>
-                <groupId>org.apache.maven.plugins</groupId>
-                <artifactId>maven-surefire-plugin</artifactId>
-                <version>3.5.4</version>
-                <configuration>
-                    <testSourceDirectory>${project.basedir}/src-test</testSourceDirectory>
-                </configuration>
-                <executions>
-                    <execution>
-                        <id>default-test</id>
-                        <phase>test</phase>
-                        <goals>
-                            <goal>test</goal>
-                        </goals>
-                    </execution>
-                </executions>
-            </plugin>
-        </plugins>
-    </build>
 </project>
