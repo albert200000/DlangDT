@@ -53,11 +53,8 @@ jobs:
       - name: Zip update site
         run: |
           set -euo pipefail
-          # Zip the p2 repository ROOT (update/target/release/repository), not the nested releases/<tag>/ folder,
-          # so the published site has a stable root URL for Eclipse Update Sites.
-          zip -r update.zip update/target/release/repository
+          zip -r update.zip update/target/repository
         # Verification: confirm update.zip is created in the repository root before Create GitHub Release runs.
-
       - name: Publish to GitHub Pages
         run: |
           set -euo pipefail
@@ -81,6 +78,7 @@ jobs:
 
           # Publish repository/ at the site root (same folder Eclipse expects from a p2 update site),
           # replacing the previous nested releases/<TAG>/ layout.
+          mkdir -p "repository"
           cp -r "${STAGE_DIR}/." "repository/"
           rm -rf "${STAGE_DIR}"
 
@@ -91,7 +89,7 @@ jobs:
             git commit -m "Publish update site ${TAG}"
             git push origin gh-pages
           fi
-        # Verification: check the gh-pages branch for releases/<TAG> and confirm the workflow finishes green.
+        # Verification: check the gh-pages branch for repository/ and confirm the workflow finishes green.
 
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v2
