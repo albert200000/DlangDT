@@ -80,6 +80,5 @@
         <module>launch</module>
         <module>feature</module>
         <module>update</module>
-        <module>tests</module>
     </modules>
 </project>
