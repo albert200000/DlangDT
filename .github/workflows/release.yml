@@ -53,7 +53,7 @@ jobs:
       - name: Zip update site
         run: |
           set -euo pipefail
-          zip -r update.zip target/update
+          zip -r update.zip update/target/repository
         # Verification: confirm update.zip is created in the repository root before Create GitHub Release runs.
 
       - name: Publish to GitHub Pages
@@ -62,7 +62,7 @@ jobs:
 
           TAG="${{ github.ref_name }}"
           STAGE_DIR="$(mktemp -d)"
-          cp -r target/update/. "${STAGE_DIR}/"
+          cp -r update/target/repository/. "${STAGE_DIR}/"
 
           git config user.name "github-actions"
           git config user.email "actions@github.com"
