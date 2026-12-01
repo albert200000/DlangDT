@@ -53,13 +53,16 @@ jobs:
       - name: Zip update site
         run: |
           set -euo pipefail
-          zip -r update.zip update/target/repository
+          # Zip the p2 repository ROOT (update/target/release/repository), not the nested releases/<tag>/ folder,
+          # so the published site has a stable root URL for Eclipse Update Sites.
+          zip -r update.zip update/target/release/repository
         # Verification: confirm update.zip is created in the repository root before Create GitHub Release runs.
 
       - name: Publish to GitHub Pages
         run: |
           set -euo pipefail
 
+          # TAG is used for the release asset in the final step.
           TAG="${{ github.ref_name }}"
           STAGE_DIR="$(mktemp -d)"
           cp -r update/target/repository/. "${STAGE_DIR}/"
@@ -76,11 +79,12 @@ jobs:
             git rm -rf . 2>/dev/null || true
           fi
 
-          mkdir -p "releases/${TAG}"
-          cp -r "${STAGE_DIR}/." "releases/${TAG}/"
+          # Publish repository/ at the site root (same folder Eclipse expects from a p2 update site),
+          # replacing the previous nested releases/<TAG>/ layout.
+          cp -r "${STAGE_DIR}/." "repository/"
           rm -rf "${STAGE_DIR}"
 
-          git add "releases/${TAG}"
+          git add "repository"
           if git diff --cached --quiet; then
             echo "No changes to publish for ${TAG}"
           else
